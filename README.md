@@ -1,0 +1,46 @@
+# JORJ1989F07
+
+Part of [JORJ-DOS](https://jorj1989f.github.io/JORJ1989F/). The games and apps are spread over JORJ1989F01 to JORJ1989F09 so that each repo stays under 1 GB. The front door, the library and the instruction books are in [JORJ1989F](https://github.com/JORJ1989F/JORJ1989F).
+
+Produced by Jack Orville Rose Jr
+
+This repo holds 29 games and apps, about 852 MB in all.
+
+| Title | Folder | Extra files |
+| --- | --- | --- |
+| Backing Track Video Studio | `games/backing-tracks/` |  |
+| Chalk Band | `games/chalk-band/` |  |
+| ChalkTab | `games/chalktab/` |  |
+| Chord Chart Studio | `games/chord-charts/` | `game-data` branch |
+| Dab and the Colourless Book 4K | `games/dab-4k/` |  |
+| First Loaf | `games/first-loaf/` |  |
+| Four Islands Flying Club | `games/four-islands-flying-club/` |  |
+| Frankenstein's Monster | `games/frankensteins-monster/` |  |
+| Frizz and the Nine Sunshards | `games/frizz/` |  |
+| Frostbite Frenzy | `games/frostbite-frenzy/` |  |
+| Get Stuff Done! | `games/gsd/` | `game-data` branch |
+| Glasshouse Bloom | `games/glasshouse-bloom/` |  |
+| Glazewick | `games/glazewick/` |  |
+| ISO 9001 Audit Kit | `games/iso-9001/` |  |
+| Larkpost | `games/larkpost/` |  |
+| Paint 3D | `games/paint-3d/` |  |
+| Patch and the Broken Moon | `games/patch/` |  |
+| Play-Along Studio | `games/play-along/` |  |
+| Play-Along Studio 2 | `games/play-along-2/` | `game-data` branch |
+| Plush Bedlam '99 | `games/plush-bedlam-99/` |  |
+| Plush Valley 4K | `games/plush-valley-4k/` |  |
+| Ridge Runner Nine | `games/ridge-runner-nine/` |  |
+| Seamrippers | `games/seamrippers/` |  |
+| String Shapes | `games/string-shapes/` |  |
+| The Listening Dark | `games/listening-dark/` |  |
+| Web Site Studio | `games/web-site-studio/` | `game-data` branch |
+| Wick and the Long Dusk | `games/wick/` |  |
+| Workbench War | `games/workbench-war/` |  |
+| Zuzu and the Wind-Up Isles | `games/zuzu/` |  |
+
+## Good to know
+
+- `games/shared/`, `games/twirl-engine/`, `games/practice-deck/` are code that games here share. The other repos have their own copy of `games/shared/`, so a change there has to be made in each one.
+- The `game-data` branch holds the big maps, music, books and models. Games fetch them as they need them. Do not delete it.
+- Some games load files from a neighbour in this repo, so move them together: see the front door's README.
+- Buttons that say "Back to DOS" open `index.html` here, which passes people on to the front door.
