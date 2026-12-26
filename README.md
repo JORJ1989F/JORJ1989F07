@@ -4,7 +4,7 @@ Part of [JORJ-DOS](https://jorj1989f.github.io/JORJ1989F/). The games and apps a
 
 Produced by Jack Orville Rose Jr
 
-This repo holds 29 games and apps, about 852 MB in all.
+This repo holds 30 games and apps, about 852 MB in all.
 
 | Title | Folder | Extra files |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ This repo holds 29 games and apps, about 852 MB in all.
 | Chalk Band | `games/chalk-band/` |  |
 | ChalkTab | `games/chalktab/` |  |
 | Chord Chart Studio | `games/chord-charts/` | `game-data` branch |
+| Chord Chart Studios | `games/chord-chart-studios/` |  |
 | Dab and the Colourless Book 4K | `games/dab-4k/` |  |
 | First Loaf | `games/first-loaf/` |  |
 | Four Islands Flying Club | `games/four-islands-flying-club/` |  |
