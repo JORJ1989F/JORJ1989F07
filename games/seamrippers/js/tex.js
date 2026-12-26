@@ -2,14 +2,14 @@
 import * as THREE from 'three';
 
 const FRAG = /* glsl */`
-precision highp float; uniform int T,P; uniform float N,Lo,Hi; uniform sampler2D Hm; varying vec2 vUv;
+precision highp float; const int T=MATERIAL; uniform int P,spZ; uniform float N,Lo,Hi; /* spZ is always 0: it only keeps the shader compiler from writing the loops out in full */ uniform sampler2D Hm; varying vec2 vUv;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p,vec2 per){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  float a=h21(mod(i,per)),b=h21(mod(i+vec2(1,0),per)),c=h21(mod(i+vec2(0,1),per)),d=h21(mod(i+vec2(1,1),per));
  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
-float fbm(vec2 p,vec2 per){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p,per);p*=2.;per*=2.;a*=.5;}return s;}
+float fbm(vec2 p,vec2 per){float s=0.,a=.5;for(int i=0;i<5+spZ;i++){s+=a*vn(p,per);p*=2.;per*=2.;a*=.5;}return s;}
 vec3 vor(vec2 p,vec2 per){vec2 i=floor(p),f=fract(p);float d1=9.,d2=9.,id=0.;
- for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);vec2 c=mod(i+g,per);vec2 o=vec2(h21(c),h21(c+17.3));
+ for(int y=-1;y<=1+spZ;y++)for(int x=-1;x<=1+spZ;x++){vec2 g=vec2(x,y);vec2 c=mod(i+g,per);vec2 o=vec2(h21(c),h21(c+17.3));
   float d=length(g+o-f);if(d<d1){d2=d1;d1=d;id=h21(c+5.1);}else if(d<d2)d2=d;}return vec3(d1,d2,id);}
 float edge(float f,float w){return smoothstep(0.,w,f)*smoothstep(0.,w,1.-f);}
 float wood(vec2 u,vec2 s,float k){vec2 per=s;vec2 q=u*s+floor(k*50.);float w=fbm(q,per);
@@ -112,11 +112,11 @@ void M(vec2 u,out vec3 c,out float h,out float r,out float m){
  else if(T==25){ // asphalt / play rubber
   float g=fbm(u*80.,vec2(80.));vec3 v=vor(u*70.,vec2(70.));c=mix(vec3(.40),vec3(.80),v.z*.55+g*.4)*(.8+.3*dirt);h=(1.-v.x)*.5+g*.4;r=.85;}
 }
-void main(){vec3 c;float h,r,m;M(vUv,c,h,r,m);
+void main(){vec3 c=vec3(0.);float h=0.,r=0.,m=0.,hx=0.,hy=0.,e=1./N;
+ for(int k=0;k<3+spZ;k++){if(k>0&&P<2)break;vec3 q;float a,b,d;M(k==0?vUv:fract(vUv+(k==1?vec2(e,0.):vec2(0.,e))),q,a,b,d);if(k==0){c=q;h=a;r=b;m=d;}else if(k==1)hx=a;else hy=a;}
  if(P==0)gl_FragColor=vec4(c,1.);
  else if(P==1){float h0=texture2D(Hm,vUv).a,b1=textureLod(Hm,vUv,2.6).a,b2=textureLod(Hm,vUv,4.6).a;float ca=clamp(1.-max(0.,b1-h0)*2.6-max(0.,b2-h0)*1.5,.22,1.);gl_FragColor=vec4(ca,clamp(r-max(0.,h0-b2)*.10,.04,1.),m,1.);}
- else{float e=1./N;vec3 q;float hx,hy,a,b;M(fract(vUv+vec2(e,0.)),q,hx,a,b);M(fract(vUv+vec2(0.,e)),q,hy,a,b);
-  vec3 n=normalize(vec3((h-hx)*N/512.*2.2,(h-hy)*N/512.*2.2,1.));gl_FragColor=vec4(n*.5+.5,clamp((h-Lo)/(Hi-Lo),0.,1.));}
+ else{vec3 n=normalize(vec3((h-hx)*N/512.*2.2,(h-hy)*N/512.*2.2,1.));gl_FragColor=vec4(n*.5+.5,clamp((h-Lo)/(Hi-Lo),0.,1.));}
 }`;
 
 // how high the bumps of each surface go: [lowest, highest, depth in world units]. No third number: bumps are only shaded, not raised
@@ -167,15 +167,22 @@ if(uCau>.01){ float cu=smoothstep(.1,.9,normalize(vWN).y); vec2 cp=vWP.xz*.42; v
 export class Tex {
   constructor(renderer, size, lv=2){ this.wet={uWet:{value:0},uPud:{value:0},uRain:{value:0},uT:{value:0},uCl:{value:0},uPol:{value:1},uDet:{value:1},uGT:{value:null},uGB:{value:new THREE.Vector4(0,0,1,1)},uGK:{value:0},uPom:{value:1},uCau:{value:0}}; this.hq=lv>1; this.r=renderer; this.size=size; this.cache={}; this.mats={};
     this.scene=new THREE.Scene(); this.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
-    this.mat=new THREE.ShaderMaterial({uniforms:{T:{value:0},P:{value:0},N:{value:size},Lo:{value:0},Hi:{value:1},Hm:{value:null}},fragmentShader:FRAG,depthTest:false,
+    this.painter=id=>new THREE.ShaderMaterial({defines:{MATERIAL:id},uniforms:{P:{value:0},N:{value:size},Lo:{value:0},Hi:{value:1},Hm:{value:null}},fragmentShader:FRAG,depthTest:false,
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}'});
-    this.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.mat)); }
-  maps(id){ if(this.cache[id])return this.cache[id]; const out=[]; const old=this.r.getRenderTarget(),ht=HT[id]||[0,1]; this.mat.uniforms.Lo.value=ht[0]; this.mat.uniforms.Hi.value=ht[1];
+    this.quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2)); this.scene.add(this.quad); this.jobs=[];
+    // pictures are ordered here and painted all together, just before anything is drawn: that way their shaders are built side by side
+    const r=this.r; r.__tex=this; if(!r.__paint){ r.__paint=r.render; r.render=(...a)=>{ r.__tex.flush(); return r.__paint(...a); }; } }
+  flush(){ if(!this.jobs.length)return; const J=this.jobs,r=this.r; this.jobs=[]; const old=r.getRenderTarget(),face=r.getActiveCubeFace(),mip=r.getActiveMipmapLevel();
+    const all=new THREE.Scene(); for(const j of J){ j.m=this.painter(j.id); const q=new THREE.Mesh(this.quad.geometry,j.m); q.frustumCulled=false; all.add(q); }
+    r.setRenderTarget(J[0].rt[0]); if(J.length>1)r.compile(all,this.cam);
+    for(const j of J){ const u=j.m.uniforms; u.Lo.value=j.ht[0]; u.Hi.value=j.ht[1]; this.quad.material=j.m;
+      for(const p of [0,2,1]){ u.P.value=p; u.Hm.value=p===1?j.rt[2].texture:null; r.setRenderTarget(j.rt[p]); r.__paint(this.scene,this.cam); } j.m.dispose(); }
+    r.setRenderTarget(old,face,mip); }
+  maps(id){ if(this.cache[id])return this.cache[id]; const out=[],rts=[];
     for(const p of [0,2,1]){ const rt=new THREE.WebGLRenderTarget(this.size,this.size,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,
         wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping,depthBuffer:false,anisotropy:Math.min(12,this.r.capabilities.getMaxAnisotropy()),colorSpace:p===0?THREE.SRGBColorSpace:THREE.NoColorSpace});
-      this.mat.uniforms.T.value=id; this.mat.uniforms.P.value=p; this.mat.uniforms.N.value=this.size; this.mat.uniforms.Hm.value=p===1?out[2]:null;
-      this.r.setRenderTarget(rt); this.r.render(this.scene,this.cam); out[p]=rt.texture; }
-    this.r.setRenderTarget(old); return this.cache[id]=out; }
+      rts[p]=rt; out[p]=rt.texture; }
+    this.jobs.push({id,rt:rts,ht:HT[id]||[0,1]}); return this.cache[id]=out; }
   get(name){ if(this.mats[name])return this.mats[name]; const d=MATS[name]||MATS.oak; const [c,o,n]=this.maps(d[0]); const x=d[2]||{};
     const m=x.glass?new THREE.MeshPhysicalMaterial({transparent:true,opacity:.22,clearcoat:1,clearcoatRoughness:.02,depthWrite:false,side:THREE.DoubleSide}):x.physical?new THREE.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.04}):FAB[name]&&this.hq?new THREE.MeshPhysicalMaterial({sheen:1,sheenRoughness:.48,sheenColor:new THREE.Color(.20,.19,.18)}):new THREE.MeshStandardMaterial();
     m.map=c; m.roughnessMap=o; m.metalnessMap=o; m.normalMap=n; m.aoMap=o; m.aoMapIntensity=1; const dep=this.hq&&!x.glass&&HT[d[0]]?.[2]?HT[d[0]][2]/d[1]:0; m.roughness=x.rough||1; m.metalness=x.metal??1; m.vertexColors=true; if(x.color)m.color.set(x.color);
