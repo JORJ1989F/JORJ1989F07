@@ -87,7 +87,7 @@ class Body{
  static part(op,l,q){const p=toyOf(l),k=JSON.stringify(p)+l.h+'|'+q,M=Forge.C||=new Map();let r=M.get(k);if(r){M.delete(k);M.set(k,r);return r}r=Forge.run('toy',p,q);M.set(k,r);r.then(()=>r.ok=1,()=>M.delete(k));if(M.size>(View.mobile?10:28))M.delete(M.keys().next().value);return r}
  static coat(){return false}
  /* asks the helpers for a body that will be wanted soon; make() picks the finished work up */
- static ahead(l,q=1){if(Forge.ws.length)Body.part('toy',l,q)}
+ static ahead(l,q=1){if(Forge.ws.length&&(navigator.hardwareConcurrency||2)>3)Body.part('toy',l,q)}
  static async make(l,q=1){return new Body(l,await Body.part('toy',l,q),q>1.9)}
  static async quick(l){return new Body(l,await Body.part('toy',l,1),false)}
  dress(){}tuck(){}
