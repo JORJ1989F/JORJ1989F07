@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 
 <title>Frizz and the Nine Sunshards</title>
 <meta name="author" content="Jack Orville Rose Jr">
@@ -9,6 +9,53 @@
 <link rel="stylesheet" href="style.css">
 <script src="../shared/truelight.js" data-look='{"detail":0.7,"scale":0.5,"bump":0.9,"gloss":1,"ao":1,"radius":0.8,"reach":60,"bounce":0.8,"bloom":0.08,"clarity":0.3,"film":0.3,"calm":0.2,"sharp":0.2,"vig":0,"grain":0,"warm":0.05}'></script>
 <script type="importmap">{"imports":{"three":"../twirl-engine/vendor/three.module.min.js","three/addons/":"../twirl-engine/vendor/addons/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="../twirl-engine/game.js">
+<link rel="modulepreload" href="../twirl-engine/main.js">
+<link rel="modulepreload" href="./game/songs.js">
+<link rel="modulepreload" href="./game/themes.js">
+<link rel="modulepreload" href="./game/props.js">
+<link rel="modulepreload" href="./game/skins.js">
+<link rel="modulepreload" href="./game/levels.js">
+<link rel="modulepreload" href="./game/cast.js">
+<link rel="modulepreload" href="./game/bosses.js">
+<link rel="modulepreload" href="./game/hub.js">
+<link rel="modulepreload" href="./game/story.js">
+<link rel="modulepreload" href="../twirl-engine/deco.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/three.module.min.js">
+<link rel="modulepreload" href="../twirl-engine/gfx.js">
+<link rel="modulepreload" href="../twirl-engine/sdf.js">
+<link rel="modulepreload" href="../twirl-engine/core.js">
+<link rel="modulepreload" href="../twirl-engine/rig.js">
+<link rel="modulepreload" href="../twirl-engine/world.js">
+<link rel="modulepreload" href="../twirl-engine/kit.js">
+<link rel="modulepreload" href="../twirl-engine/entities.js">
+<link rel="modulepreload" href="../twirl-engine/hero.js">
+<link rel="modulepreload" href="../twirl-engine/bosses.js">
+<link rel="modulepreload" href="../twirl-engine/hub.js">
+<link rel="modulepreload" href="../twirl-engine/cut.js">
+<link rel="modulepreload" href="../twirl-engine/audio.js">
+<link rel="modulepreload" href="../twirl-engine/player.js">
+<link rel="modulepreload" href="../twirl-engine/menus.js">
+<link rel="modulepreload" href="../twirl-engine/pad.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/addons/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/addons/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/addons/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/addons/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="../twirl-engine/improvements.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/addons/shaders/CopyShader.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/addons/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/addons/postprocessing/Pass.js">
+<link rel="modulepreload" href="../twirl-engine/vendor/addons/shaders/LuminosityHighPassShader.js">
+<link rel="preload" as="style" href="../twirl-engine/menus.css">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/figtree-latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/bagel-fat-one-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/figtree-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/figtree-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 </head><body>
 <canvas id="c" aria-label="Game view"></canvas>
 

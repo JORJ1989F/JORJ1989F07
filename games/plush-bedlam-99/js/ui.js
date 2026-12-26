@@ -133,4 +133,4 @@ const Caw={tab:0,yaw:0,
 let lastT=0;function loop(t){requestAnimationFrame(loop);if(window.TEST)return;const dt=Math.min(.1,(t-lastT)/1000||.016);lastT=t;frame(dt);if(dt<.1&&document.visibilityState==='visible'&&(Game.live||Menu.act))View.tune(dt)}
 function frame(dt){if(UI.cur!=='')UI.padNav();if(Demo.on)Demo.step(dt);if(Scene.on)Scene.step(dt);else if(Game.live){if(!UI.paused)Game.step(dt)}else if(Menu.act&&World.kind==='menu')Menu.step(dt);if(UI.cur!=='load')View.render(dt)}
 CL.portrait=clip([{t:0,y:.97,p:0,b:6,h:[-3,-6,0],H:['c',.10,-.42,.14],c:.8}]);
-UI.boot().catch(e=>{console.error(e.stack||e);$('#lt').textContent='This browser could not start 3D graphics. Try a current version of Chrome, Edge, Safari or Firefox.'});
+(document.readyState==='loading'?new Promise(r=>addEventListener('DOMContentLoaded',r)):Promise.resolve()).then(()=>UI.boot()).catch(e=>{console.error(e.stack||e);$('#lt').textContent='This browser could not start 3D graphics. Try a current version of Chrome, Edge, Safari or Firefox.'});

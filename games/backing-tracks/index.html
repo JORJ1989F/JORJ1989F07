@@ -2,7 +2,45 @@
 <html lang="en">
 <head>
 <link rel="stylesheet" href="../practice-deck/kit.css"><script src="../practice-deck/kit.js"></script>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/importer.js">
+<link rel="modulepreload" href="./js/chalk.js">
+<link rel="modulepreload" href="./js/styles/chalkboard.js">
+<link rel="modulepreload" href="./js/styles/themes.js">
+<link rel="modulepreload" href="./js/audio.js">
+<link rel="modulepreload" href="./js/sf2.js">
+<link rel="modulepreload" href="./js/library.js">
+<link rel="modulepreload" href="./js/exporter.js">
+<link rel="modulepreload" href="./js/analysis.js">
+<link rel="modulepreload" href="./js/theory.js">
+<link rel="modulepreload" href="./js/hershey.js">
+<link rel="modulepreload" href="./js/demos.js">
+<link rel="modulepreload" href="./js/progressions.js">
+<link rel="modulepreload" href="./js/lessons.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/atkinson-hyperlegible-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/atkinson-hyperlegible-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/patrick-hand-latin-400-normal.woff2" crossorigin>
+<link rel="prefetch" href="./samples/index.json">
+<link rel="prefetch" href="./examples/index.json">
+<link rel="prefetch" href="./samples/drums.mp3">
+<link rel="prefetch" href="./samples/ebass.mp3">
+<link rel="prefetch" href="./samples/upright.mp3">
+<link rel="prefetch" href="./samples/piano.mp3">
+<link rel="prefetch" href="./samples/eguitar.mp3">
+<link rel="prefetch" href="./samples/aguitar.mp3">
+<link rel="prefetch" href="./samples/banjo.mp3">
+<link rel="prefetch" href="./samples/trumpet.mp3">
+<link rel="prefetch" href="./samples/trombone.mp3">
+<link rel="prefetch" href="./samples/tuba.mp3">
+<link rel="prefetch" href="./samples/strings.mp3">
+<link rel="prefetch" href="./samples/harmonica.mp3">
+<link rel="prefetch" href="./samples/nguitar.mp3">
+<link rel="prefetch" href="./samples/sax.mp3">
+<link rel="prefetch" href="./samples/cello.mp3">
+<link rel="prefetch" href="./samples/piano_soft.mp3">
+<link rel="prefetch" href="./samples/eguitar_soft.mp3">
+<!-- /speed -->
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1943a'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fff6e6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231c2c25'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff6e6'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">

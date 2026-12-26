@@ -2,7 +2,132 @@
 <html lang="en">
 <head>
 <link rel="stylesheet" href="../practice-deck/kit.css"><script src="../practice-deck/kit.js"></script>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/model.js">
+<link rel="modulepreload" href="./js/charts.js">
+<link rel="modulepreload" href="./js/lessons.js">
+<link rel="modulepreload" href="./js/carols.js">
+<link rel="modulepreload" href="./js/loops.js">
+<link rel="modulepreload" href="./js/studio.js">
+<link rel="modulepreload" href="./js/compose.js">
+<link rel="modulepreload" href="./js/panels.js">
+<link rel="modulepreload" href="./js/styles.js">
+<link rel="modulepreload" href="./js/polish.js">
+<link rel="modulepreload" href="./js/engine.js">
+<link rel="modulepreload" href="./js/files.js">
+<link rel="modulepreload" href="./vendor/alphatab.js">
+<link rel="modulepreload" href="./js/limiter.js">
+<link rel="preload" as="font" href="./fonts/Sans.ttf" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/inter-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/inter-latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="./thumbs/polished.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/polished-light.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/polished-warm.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/polished-stage.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/caption-news.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/newsreel.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/countdown.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/city-symphony.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/visual-investigation.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/kino-montage.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/telestrator.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/news-package.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/crayon-book.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/watercolor.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/impasto.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/urban-sketch.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/colored-pencil.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/one-line.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/whiteboard.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/chalkboard.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/sketchnote.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/stick-explainer.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/ipad-sketch.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/marker-paper.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/ink-wash.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/shadow-puppet.webp" fetchpriority="low">
+<link rel="prefetch" href="./examples/index.json">
+<link rel="prefetch" href="./examples/song-sheet.txt">
+<link rel="prefetch" href="./examples/gp3/0081-nocturne-op-9-no-2-changes-jazz-trio-eb-major.gp3">
+<link rel="preload" as="image" href="./thumbs/ukiyoe.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/papercut-red.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/paper-lantern.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/stained-glass.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/gilded-illumination.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/risograph.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/halftone-dossier.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/woodcut.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/engraving.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/silkscreen-poster.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/printed-long-take.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/pop-art.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/vintage-collage.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/swiss-motion.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/spy-titles.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/art-deco.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/pictogram-motion.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/bauhaus-shapes.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/flat-space-explainer.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/text-flash-cuts.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/silhouette-rhythm.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/blueprint.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/iso-infographic.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/teardown.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/hardcore-info.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/precise-mechanism.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/instruction-manual.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/pen-plotter.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/assembly-line-diagram.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/rubber-hose.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/cel-anime-80s.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/scifi-toon.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/midcentury-toon.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/comic-history.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/manga-panels.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/pixel-rpg.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/hd-2d.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/microgame.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/game-show.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/ascii-crt.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/silent-film.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/backrooms.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/scratch-film.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/double-exposure.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/dark-keynote.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/living-screencast.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/hologram-hud.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/desktop-flythrough.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/spreadsheet.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/one-bit-dither.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/circuit-board.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/firefly-pointillism.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/flow-field.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/oscilloscope-math.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/neon-tubes.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/brick-toy.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/paper-popup.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/tilt-shift.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/lowpoly-island.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/glass-product.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/memphis-diorama.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/isometric-picture-book.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/crayon-world.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/satellite-briefing.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/briefing-board.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/lidar-survey.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/microscope.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/archive-lighttable.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/security-xray.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/dark-documentary.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/thermal-camera.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/dataviz.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/white-model.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/data-physical.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/transit-map.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/map-explainer.webp" fetchpriority="low">
+<link rel="preload" as="image" href="./thumbs/pip-simulation.webp" fetchpriority="low">
+<!-- /speed -->
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Play-Along Studio 2</title>

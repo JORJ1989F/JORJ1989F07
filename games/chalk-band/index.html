@@ -2,7 +2,34 @@
 <html lang="en">
 <head>
 <link rel="stylesheet" href="../practice-deck/kit.css"><script src="../practice-deck/kit.js"></script><script src="../practice-deck/sampler.js"></script>
-<meta charset="utf-8">
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./js/styles/library.js">
+<link rel="modulepreload" href="./js/engine.js">
+<link rel="modulepreload" href="./js/instruments.js">
+<link rel="modulepreload" href="./js/songs.js">
+<link rel="modulepreload" href="./js/audio.js">
+<link rel="modulepreload" href="./js/export.js">
+<link rel="modulepreload" href="./js/reel.js">
+<link rel="modulepreload" href="./js/theory.js">
+<link rel="modulepreload" href="./js/parse-gpif.js">
+<link rel="modulepreload" href="./js/midi-write.js">
+<link rel="modulepreload" href="./js/pen.js">
+<link rel="modulepreload" href="./js/chords.js">
+<link rel="modulepreload" href="./js/parse-midi.js">
+<link rel="modulepreload" href="./js/parse-gp.js">
+<link rel="modulepreload" href="./js/gen/progressions.js">
+<link rel="modulepreload" href="./js/gen/lessons.js">
+<link rel="modulepreload" href="./js/gen/carols.js">
+<link rel="modulepreload" href="./vendor/mp4-muxer.mjs">
+<link rel="modulepreload" href="./js/styles/chalkboard.js">
+<link rel="modulepreload" href="./js/gen/band.js">
+<link rel="preload" as="font" type="font/woff2" href="../shared/ink-emoji/ink-emoji.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/gochi-hand-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/inter-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/inter-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/patrick-hand-latin-400-normal.woff2" crossorigin>
+<!-- /speed -->
 <meta name="author" content="Produced by Jack Orville Rose Jr">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chalk Band — animated instruments from MIDI and Guitar Pro</title>

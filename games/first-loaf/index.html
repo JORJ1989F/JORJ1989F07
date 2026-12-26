@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><title>First Loaf</title>
@@ -56,6 +56,113 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}button
 <small>People are built on the MakeHuman base mesh (CC0). Built with three.js. Skies, towns, vehicles, animals, surfaces and music were made for this game.</small><div class="row"><button class="go" id="oback">Back</button></div></div></section>
 
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./lib/three.module.min.js">
+<link rel="modulepreload" href="./js/core.js">
+<link rel="modulepreload" href="./js/build.js">
+<link rel="modulepreload" href="./js/cars.js">
+<link rel="modulepreload" href="./js/critters.js">
+<link rel="modulepreload" href="./js/dog.js">
+<link rel="modulepreload" href="./js/world.js">
+<link rel="modulepreload" href="./js/actor.js">
+<link rel="modulepreload" href="./js/fx.js">
+<link rel="modulepreload" href="./js/routes.js">
+<link rel="modulepreload" href="./js/audio.js">
+<link rel="modulepreload" href="./lib/jsm/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="./lib/jsm/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="./lib/jsm/postprocessing/GTAOPass.js">
+<link rel="modulepreload" href="./lib/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="./lib/jsm/postprocessing/OutputPass.js">
+<link rel="modulepreload" href="./lib/jsm/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="./lib/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="./js/props.js">
+<link rel="modulepreload" href="./js/streets.js">
+<link rel="modulepreload" href="./js/flora.js">
+<link rel="modulepreload" href="./js/styles.js">
+<link rel="modulepreload" href="./lib/jsm/utils/SkeletonUtils.js">
+<link rel="modulepreload" href="./js/people.js">
+<link rel="modulepreload" href="./js/towns.js">
+<link rel="modulepreload" href="./lib/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="./lib/three.core.min.js">
+<link rel="modulepreload" href="./lib/jsm/shaders/CopyShader.js">
+<link rel="modulepreload" href="./lib/jsm/postprocessing/MaskPass.js">
+<link rel="modulepreload" href="./lib/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" href="./lib/jsm/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" href="./lib/jsm/shaders/OutputShader.js">
+<link rel="modulepreload" href="./lib/jsm/shaders/GTAOShader.js">
+<link rel="modulepreload" href="./lib/jsm/shaders/PoissonDenoiseShader.js">
+<link rel="modulepreload" href="./lib/jsm/math/SimplexNoise.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/fraunces.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/figtree.woff2" crossorigin>
+<link rel="preload" as="image" href="./assets/noise.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/ripple.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/s_golden.jpg" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./assets/car_hatch.glb">
+<link rel="prefetch" href="./assets/car_estate.glb">
+<link rel="prefetch" href="./assets/car_kei.glb">
+<link rel="prefetch" href="./assets/car_van.glb">
+<link rel="prefetch" href="./assets/car_saloon.glb">
+<link rel="preload" as="image" href="./assets/carmask.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/stone_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/stone_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/stone_h.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/plaster_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/plaster_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/crust_c.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/crust_n.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tufts.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bark_c.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/bark_n.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/leaves.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/asphalt_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/asphalt_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/paving_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/paving_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/paving_h.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/grass_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/grass_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/wood_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/wood_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tile_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tile_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/tile_h.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/brick_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/brick_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/brick_h.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/slate_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/slate_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/slate_h.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/clap_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/clap_n.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./assets/juno.glb">
+<link rel="preload" as="image" href="./assets/skin_juno.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_juno_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_juno_r.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/eye.jpg" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./assets/ines.glb">
+<link rel="preload" as="image" href="./assets/skin_ines.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_ines_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_ines_r.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./assets/tomas.glb">
+<link rel="preload" as="image" href="./assets/skin_tomas.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_tomas_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_tomas_r.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./assets/edda.glb">
+<link rel="preload" as="image" href="./assets/skin_edda.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_edda_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_edda_r.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./assets/bram.glb">
+<link rel="preload" as="image" href="./assets/skin_bram.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_bram_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_bram_r.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./assets/mei.glb">
+<link rel="preload" as="image" href="./assets/skin_mei.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_mei_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/skin_mei_r.webp" crossorigin fetchpriority="low">
+<link rel="prefetch" href="./assets/q_hound.glb">
+<link rel="preload" as="image" href="./assets/wrinkle.jpg" crossorigin fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <script type="module">
 if (matchMedia('(pointer: coarse)').matches) document.documentElement.classList.add('touch');
 try { const g = await import('./js/game.js'); if (window.TEST) { g.dbg.manual = true; window.dbg = g.dbg; } await g.boot(); window.READY = 1; }

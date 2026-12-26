@@ -66,8 +66,11 @@ const SZ = 512, cache = {};
 function tnoise(u, v, p, s) { // tileable value noise, period p
   const x = u * p, y = v * p, xi = Math.floor(x), yi = Math.floor(y); let a = x - xi, b = y - yi; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b);
   const h = (i, j) => { i = ((i % p) + p) % p; j = ((j % p) + p) % p; let k = Math.imul(i + s * 57, 374761393) + Math.imul(j + s * 131, 668265263); k = Math.imul(k ^ (k >>> 13), 1274126177); return ((k ^ (k >>> 16)) >>> 0) / 4294967296; };
-  return lerp(lerp(h(xi, yi), h(xi + 1, yi), a), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), a), b);
+  if (p > 256 || p !== (p | 0)) return lerp(lerp(h(xi, yi), h(xi + 1, yi), a), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), a), b);
+  const key = p * 4096 + s; let t = tnTab.get(key); if (!t) { t = new Float64Array(p * p); for (let j = 0; j < p; j++) for (let i = 0; i < p; i++) t[j * p + i] = h(i, j); tnTab.set(key, t); }
+  const i0 = ((xi % p) + p) % p, i1 = i0 + 1 === p ? 0 : i0 + 1, j0 = (((yi % p) + p) % p) * p, j1 = j0 + p === p * p ? 0 : j0 + p; return lerp(lerp(t[j0 + i0], t[j0 + i1], a), lerp(t[j1 + i0], t[j1 + i1], a), b);
 }
+const tnTab = new Map();
 const tf = (u, v, p, s, o = 4) => { let r = 0, a = .5, n = 0; for (let i = 0; i < o; i++) { r += a * tnoise(u, v, p, s + i); n += a; a *= .55; p *= 2; } return r / n; };
 function vor(u, v, p, s) {
   const x = u * p, y = v * p, xi = Math.floor(x), yi = Math.floor(y); let a = 9, b = 9, id = 0;

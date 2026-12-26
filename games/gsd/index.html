@@ -1,6 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="../shared/remote.js" data-dir="gsd" data-root="./" data-paths="GSD-Complete-Reference.pdf"></script><meta charset="utf-8">
+<head><script src="../shared/remote.js" data-dir="gsd" data-root="./" data-paths="GSD-Complete-Reference.pdf"></script><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="script" href="./js/core/util.js">
+<link rel="preload" as="script" href="./js/core/icons.js">
+<link rel="preload" as="script" href="./js/core/markdown.js">
+<link rel="preload" as="script" href="./js/core/store.js">
+<link rel="preload" as="script" href="./js/core/prefs.js">
+<link rel="preload" as="script" href="./js/core/ui.js">
+<link rel="preload" as="script" href="./js/core/shell.js">
+<link rel="preload" as="script" href="./js/core/formula.js">
+<link rel="preload" as="script" href="./js/core/formula-plus-a.js">
+<link rel="preload" as="script" href="./js/core/formula-plus-b.js">
+<link rel="preload" as="script" href="./js/core/formula-plus-c.js">
+<link rel="preload" as="script" href="./js/core/formula-plus-d.js">
+<link rel="preload" as="script" href="./js/core/workbook.js">
+<link rel="preload" as="script" href="./js/core/export.js">
+<link rel="preload" as="script" href="./js/core/import.js">
+<link rel="preload" as="script" href="./js/core/engine.js">
+<link rel="preload" as="script" href="./js/core/engine-plus.js">
+<link rel="preload" as="script" href="./js/core/engine-plus2.js">
+<link rel="preload" as="script" href="./js/apps/dashboard.js">
+<link rel="preload" as="script" href="./js/apps/docs.js">
+<link rel="preload" as="script" href="./js/apps/sheets.js">
+<link rel="preload" as="script" href="./js/apps/slides.js">
+<link rel="preload" as="script" href="./js/apps/calendar.js">
+<link rel="preload" as="script" href="./js/apps/tasks.js">
+<link rel="preload" as="script" href="./js/apps/notes.js">
+<link rel="preload" as="script" href="./js/apps/projects.js">
+<link rel="preload" as="script" href="./js/apps/calculator.js">
+<link rel="preload" as="script" href="./js/apps/contacts.js">
+<link rel="preload" as="script" href="./js/apps/bookmarks.js">
+<link rel="preload" as="script" href="./js/apps/files.js">
+<link rel="preload" as="script" href="./js/apps/tools.js">
+<link rel="preload" as="script" href="./js/apps/suite-work.js">
+<link rel="preload" as="script" href="./js/apps/suite-knowledge.js">
+<link rel="preload" as="script" href="./js/apps/suite-money.js">
+<link rel="preload" as="script" href="./js/apps/suite-life.js">
+<link rel="preload" as="script" href="./js/apps/suite-business.js">
+<link rel="preload" as="script" href="./js/apps/suite-more.js">
+<link rel="preload" as="script" href="./js/apps/suite-v6a.js">
+<link rel="preload" as="script" href="./js/apps/suite-v6b.js">
+<link rel="preload" as="script" href="./js/apps/suite-v6c.js">
+<link rel="preload" as="script" href="./js/apps/upgrades-rec.js">
+<link rel="preload" as="script" href="./js/apps/launcher.js">
+<link rel="preload" as="script" href="./js/apps/search.js">
+<link rel="preload" as="script" href="./js/apps/settings.js">
+<link rel="preload" as="script" href="./js/apps/reset-settings.js">
+<link rel="preload" as="script" href="./js/apps/core-plus.js">
+<link rel="preload" as="script" href="./js/apps/misc-plus.js">
+<link rel="preload" as="script" href="./js/apps/editor-plus.js">
+<link rel="preload" as="script" href="./js/apps/docs-plus.js">
+<link rel="preload" as="script" href="./js/apps/sheets-plus.js">
+<link rel="preload" as="script" href="./js/apps/slides-plus.js">
+<link rel="preload" as="script" href="./js/apps/notes-plus.js">
+<link rel="preload" as="script" href="./js/apps/docs-plus2.js">
+<link rel="preload" as="script" href="./js/apps/docs-word-a.js">
+<link rel="preload" as="script" href="./js/apps/docs-word-b.js">
+<link rel="preload" as="script" href="./js/apps/sheets-plus2.js">
+<link rel="preload" as="script" href="./js/apps/slides-plus2.js">
+<link rel="preload" as="script" href="./js/apps/notes-plus2.js">
+<link rel="preload" as="script" href="./js/apps/pivot.js">
+<link rel="preload" as="script" href="./js/apps/pivot-plus-a.js">
+<link rel="preload" as="script" href="./js/apps/pivot-plus-b.js">
+<link rel="preload" as="script" href="./js/apps/pivot-plus-c.js">
+<link rel="preload" as="script" href="./js/apps/pivot-plus-d.js">
+<link rel="preload" as="script" href="./js/apps/power-core.js">
+<link rel="preload" as="script" href="./js/apps/power-formula.js">
+<link rel="preload" as="script" href="./js/apps/power-data.js">
+<link rel="preload" as="script" href="./js/apps/power-analysis.js">
+<link rel="preload" as="script" href="./js/apps/power-out.js">
+<link rel="preload" as="script" href="./js/apps/ribbon.js">
+<link rel="preload" as="script" href="./js/apps/landing.js">
+<link rel="preload" as="script" href="./js/apps/landing-guide.js">
+<link rel="preload" as="script" href="./js/apps/nav-plus.js">
+<link rel="preload" as="script" href="./js/apps/care.js">
+<link rel="preload" as="script" href="./js/apps/flow.js">
+<link rel="preload" as="script" href="./js/apps/polish.js">
+<link rel="preload" as="script" href="./js/apps/ribbon-all.js">
+<link rel="preload" as="script" href="./js/apps/beyond-sheets.js">
+<link rel="preload" as="script" href="./js/apps/beyond-docs.js">
+<link rel="preload" as="script" href="./js/apps/beyond-slides.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-core.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-review.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-review2.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-proof.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-layout.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-objects.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-math.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-fields.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-mail.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-refs.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-docx.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-pdf.js">
+<link rel="preload" as="script" href="./js/apps/docs-pro-ribbon.js">
+<link rel="preload" as="script" href="./js/apps/templates-core.js">
+<link rel="preload" as="script" href="./js/apps/templates-docs.js">
+<link rel="preload" as="script" href="./js/apps/templates-sheets.js">
+<link rel="preload" as="script" href="./js/apps/templates-dsl.js">
+<link rel="preload" as="script" href="./js/apps/templates-sheets-2a.js">
+<link rel="preload" as="script" href="./js/apps/templates-sheets-2b.js">
+<link rel="preload" as="script" href="./js/apps/templates-sheets-2c.js">
+<link rel="preload" as="script" href="./js/apps/templates-sheets-2d.js">
+<link rel="preload" as="script" href="./js/apps/templates-sheets-2e.js">
+<link rel="preload" as="script" href="./js/apps/templates-docs-2a.js">
+<link rel="preload" as="script" href="./js/apps/templates-docs-2b.js">
+<link rel="preload" as="script" href="./js/apps/templates-docs-2c.js">
+<link rel="preload" as="script" href="./js/apps/templates-docs-2d.js">
+<link rel="preload" as="script" href="./js/apps/templates-slides.js">
+<link rel="preload" as="script" href="./js/apps/calc500-core.js">
+<link rel="preload" as="script" href="./js/apps/calc500-a.js">
+<link rel="preload" as="script" href="./js/apps/calc500-b.js">
+<link rel="preload" as="script" href="./js/apps/calc500-c.js">
+<link rel="preload" as="script" href="./js/apps/function-browser.js">
+<link rel="preload" as="script" href="./js/apps/context-menus.js">
+<link rel="preload" as="script" href="./js/apps/views-templates.js">
+<link rel="preload" as="script" href="./js/apps/everywhere.js">
+<link rel="preload" as="script" href="./js/apps/robust.js">
+<link rel="preload" as="script" href="./js/apps/sheets-robust.js">
+<link rel="preload" as="script" href="./js/apps/tools-robust.js">
+<link rel="preload" as="script" href="./js/apps/sweep.js">
+<link rel="preload" as="script" href="./js/apps/splash.js">
+<link rel="preload" as="script" href="./js/apps/today.js">
+<link rel="preload" as="script" href="./js/main.js">
+<link rel="preload" as="style" href="./css/refresh.css">
+<link rel="preload" as="style" href="./fonts/fonts.css">
+<link rel="preload" as="style" href="./css/skin.css">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-latin-600-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/archivo-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../shared/ink-emoji/ink-emoji.woff2" crossorigin>
+<style>.splash{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; frame-src 'self' blob: data:; connect-src https://raw.githubusercontent.com; object-src 'none'">

@@ -15,7 +15,7 @@ const n3=G.n3=(x,y,z)=>(n2(x+z*.71,y-z*.37)+n2(y+19+x*.31,z+7+x*.23)+n2(z+41-y*.
 /* ---------- textures: colour, relief and roughness ---------- */
 const cv=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const tile=(c,srgb)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.encoding=T.sRGBEncoding;return t};
-const field=(S,cells,oct,cy=cells)=>{const o=new Float32Array(S*S);let a=.5;for(let k=0;k<oct;k++){const c=cells<<k,d=cy<<k,off=k*37;for(let y=0;y<S;y++){const Y=y/S*d,y0=Y|0,g=Y-y0,v=g*g*(3-2*g),r0=(y0%d)*131+off,r1=((y0+1)%d)*131+off;for(let x=0;x<S;x++){const X=x/S*c,x0=X|0,f=X-x0,u=f*f*(3-2*f),A=(x0%c)*57,B=((x0+1)%c)*57;const p=P[(A+r0)&4095],q=P[(B+r0)&4095],r=P[(A+r1)&4095],s=P[(B+r1)&4095],t=p+(q-p)*u;o[y*S+x]+=a*(t+(r+(s-r)*u-t)*v)}}a*=.5}return o};
+const field=(S,cells,oct,cy=cells)=>{const o=new Float32Array(S*S);let a=.5;for(let k=0;k<oct;k++){const c=cells<<k,d=cy<<k,off=k*37,Ca=new Int32Array(S),Cb=new Int32Array(S),Cu=new Float64Array(S);for(let x=0;x<S;x++){const X=x/S*c,x0=X|0,f=X-x0;Ca[x]=(x0%c)*57;Cb[x]=((x0+1)%c)*57;Cu[x]=f*f*(3-2*f)}for(let y=0;y<S;y++){const Y=y/S*d,y0=Y|0,g=Y-y0,v=g*g*(3-2*g),r0=(y0%d)*131+off,r1=((y0+1)%d)*131+off;for(let x=0,I=y*S;x<S;x++,I++){const u=Cu[x],A=Ca[x],B=Cb[x];const p=P[(A+r0)&4095],q=P[(B+r0)&4095],r=P[(A+r1)&4095],s=P[(B+r1)&4095],t=p+(q-p)*u;o[I]+=a*(t+(r+(s-r)*u-t)*v)}}a*=.5}return o};
 const relief=(S,H,col,str,rough)=>{const c=cv(S),n=cv(S),r=cv(S),cx=c.getContext('2d'),nx=n.getContext('2d'),rx=r.getContext('2d');
  const ci=cx.createImageData(S,S),ni=nx.createImageData(S,S),ri=rx.createImageData(S,S),o=[0,0,0];
  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x,j=i*4,h=H[i];

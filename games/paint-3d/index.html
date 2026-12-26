@@ -5,11 +5,30 @@
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="producer" content="Produced by Jack Orville Rose Jr">
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paint 3D</title>
+<meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Paint 3D</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="three.css">
 <link rel="stylesheet" href="features.css">
 <script type="importmap">{"imports":{"three":"./vendor-libs/three-r170/three.module.min.js","three/addons/":"./vendor-libs/three-r170/addons/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="preload" as="image" href="./uploads/oilbrush.png" fetchpriority="low">
+<link rel="preload" as="image" href="./uploads/watercolor.png" fetchpriority="low">
+<link rel="preload" as="image" href="./uploads/pencil.png" fetchpriority="low">
+<link rel="preload" as="image" href="./uploads/crayon.png" fetchpriority="low">
+<link rel="preload" as="image" href="./uploads/spraycan.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/marker.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/calligraphy-pen.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/oil-brush.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/watercolor.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/pixel-pen.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/pencil.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/eraser.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/spray-can.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/crayon.png" fetchpriority="low">
+<link rel="preload" as="image" href="./brush-icons/fill.png" fetchpriority="low">
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
 </head>
 <body>
 <div class="app-shell">

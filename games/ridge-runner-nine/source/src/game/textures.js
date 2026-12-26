@@ -6,7 +6,7 @@ function lattice(seed, n) { const a = new Float32Array(n * n); let s = seed >>> 
 // periodic value noise, period n cells
 function vnoise(L, n, x, y) {
   const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
-  const x0 = ((xi % n) + n) % n, x1 = (x0 + 1) % n, y0 = ((yi % n) + n) % n, y1 = (y0 + 1) % n;
+  const x0 = xi & n - 1, x1 = x0 + 1 & n - 1, y0 = yi & n - 1, y1 = y0 + 1 & n - 1;   // n is always a power of two here
   const a = L[y0 * n + x0], b = L[y0 * n + x1], c = L[y1 * n + x0], d = L[y1 * n + x1];
   return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
 }
