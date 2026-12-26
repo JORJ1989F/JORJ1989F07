@@ -15,7 +15,7 @@ This repo holds 30 games and apps, about 852 MB in all.
 | ChalkTab | `games/chalktab/` |  |
 | Chord Chart Studio | `games/chord-charts/` | `game-data` branch |
 | Chord Chart Studios | `games/chord-chart-studios/` |  |
-| Dab and the Colourless Book 4K | `games/dab-4k/` |  |
+| Dab and the Colourless Book Remastered | `games/dab-4k/` |  |
 | First Loaf | `games/first-loaf/` |  |
 | Four Islands Flying Club | `games/four-islands-flying-club/` |  |
 | Frankenstein's Monster | `games/frankensteins-monster/` |  |
@@ -31,7 +31,7 @@ This repo holds 30 games and apps, about 852 MB in all.
 | Play-Along Studio | `games/play-along/` |  |
 | Play-Along Studio 2 | `games/play-along-2/` | `game-data` branch |
 | Plush Bedlam '99 | `games/plush-bedlam-99/` |  |
-| Plush Valley 4K | `games/plush-valley-4k/` |  |
+| Plush Valley Remastered | `games/plush-valley-4k/` |  |
 | Ridge Runner Nine | `games/ridge-runner-nine/` |  |
 | Seamrippers | `games/seamrippers/` |  |
 | String Shapes | `games/string-shapes/` |  |
