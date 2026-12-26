@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="zuzu" data-move="wasd" data-btn="Jump:Space,Twirl:KeyK"></script>
+<script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="preload" as="image" href="../shared/surf/detail.jpg" crossorigin fetchpriority="low">
 <style>#boot{transition-duration:.15s!important;transition-delay:0s!important}</style>
@@ -5079,7 +5080,7 @@ function howTo(back){const t=el('table'),tch=document.body.classList.contains('t
 // ---------- the island map ----------
 const NP=[[-13,5],[-9,1.5],[-11,-3.5],[-5.5,-6.5],[-3,-1.5],[-1.5,5],[4,6],[7.5,1.5],[4.5,-4],[10,-6.5],[14,-1],[29,-5],[33.5,0],[39,-3],[36,-9.5],[42.5,-12.5],[48,-7],[62,2],[66,7],[72,9],[75.5,3.5],[69.5,-3],[73,-9.5],[79.5,-11.5],[84,-6],[80.5,.5],[85,7],[91,5],[93,-2],[97,-9,8.2],[36,17],[43,18.5]];
 const ISLE=['Driftwood Isle','Sunken Isle','Clockwork Isle','Lost Islets'],MY=.75,npos=i=>new T3.Vector3(NP[i][0],NP[i][2]||MY,NP[i][1]);
-const openNow=i=>{if(i>31)return open2(i);const d=LV[i];if(d.secret)return!!S.keys[d.secret];return i===0||!!S.done[LV[i-1].id]};
+const openNow=i=>{if(window.GK_ALL)return true;if(i>31)return open2(i);const d=LV[i];if(d.secret)return!!S.keys[d.secret];return i===0||!!S.done[LV[i-1].id]};
 const linkOf=i=>{if(i>31)return link2(i);const d=LV[i],o=[];if(d.secret){o.push(d.secret==='a'?8:15);if(i===30&&openNow(31))o.push(31);if(i===31&&openNow(30))o.push(30)}else{if(i>0)o.push(i-1);if(i<29&&openNow(i+1))o.push(i+1);if(i===8&&openNow(30))o.push(30);if(i===15&&openNow(31))o.push(31)}return o};
 function airshipG(g,x,y,z,s=1){g.ball(x,y+3.9*s,z,2.5*s,2.5*s,4.6*s,'#8a4a8f',{l:TX.cloth,a:20,b:12,s:5,c2:'#5a2f6a'});for(let i=-2;i<3;i++)g.ring(x,y+3.9*s,z+i*1.5*s,sqrt(1-pow(i*1.5/4.6,2))*2.55*s,.09*s,BRASS,{pl:'xy',n:20,m:5,fy:1});g.box(x-1.1*s,x+1.1*s,y-.5*s,y+.3*s,z-2.2*s,z+2.2*s,'#9a6440',{l:TX.plank,s:.6,bot:1});for(const a of[-1,1])for(const b of[-1.8,1.8])g.tube([x+a*s,y+.3*s,z+b*s],[x+a*1.5*s,y+2.2*s,z+b*s],.05*s,.05*s,'#d8c090',{n:4});for(const a of[-1,1])g.ball(x+a*1.1*s,y+.3*s,z-1.9*s,.16*s,.16*s,.16*s,'#ffcf6a',{e:1,a:7,b:5})}
 function mapScene(){const grp=new T3.Group(),r=rng(77),free=(x,z,q=1.9)=>NP.every(p=>hypot(p[0]-x,p[1]-z)>q);let g=new Geo();

@@ -2,7 +2,8 @@
 <html lang="en">
 <head><!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
-<meta charset="utf-8"><script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+<meta charset="utf-8"><script src="../shared/gamekit.js" data-game="listening-dark" data-move="wasd" data-btn="Call:Space,Dart:KeyE,Glide:ShiftLeft"></script>
+<script src="../shared/pop.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="preload" as="font" href="./fonts/crimsonpro-400.woff" crossorigin>
 <link rel="preload" as="font" href="./fonts/crimsonpro-400-italic.woff" crossorigin>
@@ -387,6 +388,7 @@ const Store = {
   }
 };
 function paletteUnlocked(id) {
+  if (window.GK_ALL) return true;
   const p = PALETTES[id], m = Store.data.meta;
   return p.ending ? !!m.endings[p.ending] : m.lifetimeMoths >= p.req;
 }
@@ -2663,7 +2665,7 @@ const UI = {
           <button class="mi" data-act="story" ${last ? '' : 'autofocus'}>Story <span class="dim">${storyDim}</span></button>
           <button class="mi" data-act="new">Descent <span class="dim">eight depths, one life</span></button>
           <button class="mi" data-act="daily">Daily cave <span class="dim">${todayStr()}${daily ? ' · best ' + daily : ''}</span></button>
-          <button class="mi" data-act="endless" ${endlessOpen ? '' : 'disabled'}>Endless deep <span class="dim">${endlessOpen ? (m.endlessBest ? 'deepest ' + m.endlessBest : 'no end, no mercy') : 'opens at depth five'}</span></button>
+          <button class="mi" data-act="endless" ${endlessOpen || window.GK_ALL ? '' : 'disabled'}>Endless deep <span class="dim">${endlessOpen ? (m.endlessBest ? 'deepest ' + m.endlessBest : 'no end, no mercy') : 'opens at depth five'}</span></button>
           <button class="mi" data-act="settings">Settings</button>
           <button class="mi" data-act="howto">How to play</button>
           <button class="mi" data-act="journal">Journal <span class="dim">${nA} / ${ACH.length}</span></button>
@@ -2688,7 +2690,7 @@ const UI = {
           <nav class="menu">
             ${r ? `<button class="mi" data-act="continueSlot" data-v="story" autofocus>Continue <span class="dim">${esc(this.runLabel(r))}</span></button>` : ''}
             <button class="mi" data-act="storyNew" ${r ? '' : 'autofocus'}>${r || ends.length ? 'Begin the story again' : 'Begin the story'}</button>
-            <button class="mi" data-act="chapters" ${st.chapters > 1 ? '' : 'disabled'}>Chapter select <span class="dim">${st.chapters > 1 ? st.chapters + ' of 8 open' : 'opens as you go'}</span></button>
+            <button class="mi" data-act="chapters" ${st.chapters > 1 || window.GK_ALL ? '' : 'disabled'}>Chapter select <span class="dim">${st.chapters > 1 ? st.chapters + ' of 8 open' : 'opens as you go'}</span></button>
             <button class="mi" data-act="back">Back</button>
           </nav>
         </div>
@@ -2709,7 +2711,7 @@ const UI = {
       <nav class="menu chlist">
         ${STORY.slice(1).map((ch, i) => { const d = i + 1, k = KIN_AT[d], v = SONG_DEPTHS[d];
           const marks = [k != null ? (hasKin(k) ? KIN[k].name + ' found' : 'someone is lost here') : '', v != null ? (st.found.verses[v] ? 'verse learned' : 'a verse is hidden here') : ''].filter(Boolean).join(' · ');
-          return `<button class="mi" data-act="chapterPick" data-v="${d}" ${d > st.chapters ? 'disabled' : ''} ${d === 1 ? 'autofocus' : ''}><span class="num">${ROMAN[d]}</span> ${esc(ch.title)} <span class="dim">${d > st.chapters ? 'not reached' : esc(marks)}</span></button>`; }).join('')}
+          return `<button class="mi" data-act="chapterPick" data-v="${d}" ${d > st.chapters && !window.GK_ALL ? 'disabled' : ''} ${d === 1 ? 'autofocus' : ''}><span class="num">${ROMAN[d]}</span> ${esc(ch.title)} <span class="dim">${d > st.chapters ? 'not reached' : esc(marks)}</span></button>`; }).join('')}
         <button class="mi" data-act="back">Back</button>
       </nav>`, { back: () => this.story(), redo: () => this.chapters(true), footer: [['nav', 'Move'], ['confirm', 'Play'], ['back', 'Back']], keepFocus: re });
   },

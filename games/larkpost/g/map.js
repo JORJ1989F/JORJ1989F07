@@ -18,5 +18,5 @@ export const room = id => { const [l, i] = id.split(':'); return RM[l] && RM[l][
 export const PARCELN = pn, CHESTN = cn; if (pn !== PARCELS.length) console.warn('parcels', pn);
 /* which places are open */
 export const NEED = { drybay: S => S.f.salt6, ship: S => S.done.drybay, cliffs: S => S.boss.weigh, lost: S => S.done.cliffs, marrows: S => S.done.cliffs, auction: S => S.done.marrows, aero: S => S.done.marrows };
-export const open = (S, id) => { const L = LI[id]; if (!L.i) return true; if (NEED[id]) return !!NEED[id](S); for (let i = L.i - 1; i >= 0; i--) { const p = LOCS[i]; if (OPT.has(p.id)) continue; return !!S.done[p.id]; } return true; };
+export const open = (S, id) => { if (window.GK_ALL) return true; const L = LI[id]; if (!L.i) return true; if (NEED[id]) return !!NEED[id](S); for (let i = L.i - 1; i >= 0; i--) { const p = LOCS[i]; if (OPT.has(p.id)) continue; return !!S.done[p.id]; } return true; };
 export const nextGoal = S => { if (S.f.salt6 && S.boss.absent && !S.boss.weigh) return 'salt'; for (const L of LOCS) if (!OPT.has(L.id) && !S.done[L.id] && open(S, L.id) && !(L.id === 'salt' && S.f.salt6 && !S.boss.absent)) return L.id; return 'sorting'; };
