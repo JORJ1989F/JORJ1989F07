@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
-
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Produced by Jack Orville Rose Jr"><title>First Loaf</title>
 <meta name="claude:search" content="First Loaf is a 3D bicycle delivery game. The player picks a male or female rider and pedals a bakery bike through twenty-five invented towns, from a harbour and a desert to alpine, boardwalk, polder and neon night streets, throwing warm loaves into baskets and to waiting neighbours while dodging traffic, people, dogs and local animals. Realistic lighting, weather and MakeHuman characters. An arcade throwing and riding game with upgrades.">
@@ -92,11 +91,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}button
 <link rel="modulepreload" href="./lib/jsm/shaders/GTAOShader.js">
 <link rel="modulepreload" href="./lib/jsm/shaders/PoissonDenoiseShader.js">
 <link rel="modulepreload" href="./lib/jsm/math/SimplexNoise.js">
+<link rel="preload" as="style" href="./fonts/fonts.css">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/fraunces.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/figtree.woff2" crossorigin>
-<link rel="preload" as="image" href="./assets/noise.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./assets/ripple.jpg" crossorigin fetchpriority="low">
-<link rel="preload" as="image" href="./assets/s_golden.jpg" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./assets/noise.jpg" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./assets/ripple.jpg" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./assets/s_golden.jpg" crossorigin fetchpriority="high">
 <link rel="prefetch" href="./assets/car_hatch.glb">
 <link rel="prefetch" href="./assets/car_estate.glb">
 <link rel="prefetch" href="./assets/car_kei.glb">

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
-
 <title>Frizz and the Nine Sunshards</title>
 <meta name="author" content="Jack Orville Rose Jr">
 <!-- Produced by Jack Orville Rose Jr -->
@@ -48,6 +47,8 @@
 <link rel="modulepreload" href="../twirl-engine/vendor/addons/postprocessing/MaskPass.js">
 <link rel="modulepreload" href="../twirl-engine/vendor/addons/postprocessing/Pass.js">
 <link rel="modulepreload" href="../twirl-engine/vendor/addons/shaders/LuminosityHighPassShader.js">
+<link rel="preload" as="style" href="./style.css">
+<link rel="preload" as="script" href="../shared/truelight.js">
 <link rel="preload" as="style" href="../twirl-engine/menus.css">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/figtree-latin-500-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/bagel-fat-one-latin-400-normal.woff2" crossorigin>

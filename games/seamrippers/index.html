@@ -16,6 +16,24 @@
 <link rel="stylesheet" href="style.css?v=11.0">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","./js/audio.js":"./js/audio.js?v=11.0","./js/bodies.js":"./js/bodies.js?v=11.0","./js/clutter.js":"./js/clutter.js?v=11.0","./js/dress.js":"./js/dress.js?v=11.0","./js/game.js":"./js/game.js?v=11.0","./js/kit.js":"./js/kit.js?v=11.0","./js/levels.js":"./js/levels.js?v=11.0","./js/levels2.js":"./js/levels2.js?v=11.0","./js/levels3.js":"./js/levels3.js?v=11.0","./js/levels4.js":"./js/levels4.js?v=11.0","./js/plush.js":"./js/plush.js?v=11.0","./js/render.js":"./js/render.js?v=11.0","./js/rooms.js":"./js/rooms.js?v=11.0","./js/skater.js":"./js/skater.js?v=11.0","./js/skater3.js":"./js/skater3.js?v=11.0","./js/snow/board.js":"./js/snow/board.js?v=11.0","./js/snow/course.js":"./js/snow/course.js?v=11.0","./js/snow/mountain.js":"./js/snow/mountain.js?v=11.0","./js/snow/race.js":"./js/snow/race.js?v=11.0","./js/snow/season.js":"./js/snow/season.js?v=11.0","./js/snow/slopes5.js":"./js/snow/slopes5.js?v=11.0","./js/snow/slopes6.js":"./js/snow/slopes6.js?v=11.0","./js/snow/slopes7.js":"./js/snow/slopes7.js?v=11.0","./js/snow/slopes8.js":"./js/snow/slopes8.js?v=11.0","./js/snow/snow.js":"./js/snow/snow.js?v=11.0","./js/snow/street.js":"./js/snow/street.js?v=11.0","./js/snow/wheels.js":"./js/snow/wheels.js?v=11.0","./js/stage.js":"./js/stage.js?v=11.0","./js/tex.js":"./js/tex.js?v=11.0","./js/tricks.js":"./js/tricks.js?v=11.0","./js/world.js":"./js/world.js?v=11.0"}}</script>
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<link rel="modulepreload" href="./vendor/three.module.min.js">
+<link rel="modulepreload" href="./js/tex.js?v=11.0">
+<link rel="modulepreload" href="./js/render.js?v=11.0">
+<link rel="modulepreload" href="./js/levels.js?v=11.0">
+<link rel="modulepreload" href="./js/levels2.js?v=11.0">
+<link rel="modulepreload" href="./js/levels3.js?v=11.0">
+<link rel="modulepreload" href="./js/levels4.js?v=11.0">
+<link rel="modulepreload" href="./js/rooms.js?v=11.0">
+<link rel="modulepreload" href="./js/world.js?v=11.0">
+<link rel="modulepreload" href="./js/skater.js?v=11.0">
+<link rel="modulepreload" href="./js/skater3.js?v=11.0">
+<link rel="modulepreload" href="./js/bodies.js?v=11.0">
+<link rel="modulepreload" href="./js/plush.js?v=11.0">
+<link rel="modulepreload" href="./js/stage.js?v=11.0">
+<link rel="modulepreload" href="./js/audio.js?v=11.0">
+<link rel="modulepreload" href="./js/snow/snow.js?v=11.0">
+<link rel="modulepreload" href="./js/snow/board.js?v=11.0">
+<link rel="modulepreload" href="./js/tricks.js?v=11.0">
 <link rel="modulepreload" href="./js/dress.js?v=11.0">
 <link rel="modulepreload" href="./js/kit.js?v=11.0">
 <link rel="modulepreload" href="./js/clutter.js?v=11.0">
@@ -29,18 +47,10 @@
 <link rel="modulepreload" href="./js/snow/slopes8.js?v=11.0">
 <link rel="modulepreload" href="./js/snow/street.js?v=11.0">
 <link rel="modulepreload" href="./js/snow/wheels.js?v=11.0">
+<link rel="preload" as="style" href="./style.css?v=11.0">
 <link rel="preload" as="font" type="font/woff2" href="./fonts/bagel-fat-one.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/hanken-grotesk-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="./fonts/hanken-grotesk-600.woff2" crossorigin>
-<link rel="preload" as="image" href="./art/cover.jpg" fetchpriority="low">
-<link rel="preload" as="image" href="./art/cover2.jpg" fetchpriority="low">
-<link rel="preload" as="image" href="./art/cover3.jpg" fetchpriority="low">
-<link rel="preload" as="image" href="./art/cover4.jpg" fetchpriority="low">
-<link rel="preload" as="image" href="./art/cover5.jpg" fetchpriority="low">
-<link rel="preload" as="image" href="./art/cover6.jpg" fetchpriority="low">
-<link rel="preload" as="image" href="./art/cover7.jpg" fetchpriority="low">
-<link rel="preload" as="image" href="./art/cover8.jpg" fetchpriority="low">
-<link rel="preload" as="image" href="./art/cover9.jpg" fetchpriority="low">
 <style>#boot{transition-duration:.15s!important;transition-delay:0s!important}</style>
 <script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
 <!-- /speed -->
