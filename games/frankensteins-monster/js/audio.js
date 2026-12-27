@@ -36,7 +36,7 @@ G.audio={on:{m:1,s:1},
  vol(){if(!A)return;mus.gain.value=this.on.m?.62:0;sfx.gain.value=this.on.s?.8:0},
  play(k){if(cur===k)return;cur=k;step=0;if(A)next=A.currentTime+.12},
  pause(p){if(A)p?A.suspend().catch(()=>{}):A.resume().catch(()=>{})},
- fx(k,v=1){if(!A||!this.on.s||A.state!=='running')return;const t=A.currentTime,g=A.createGain();g.connect(sfx);
+ fx(k,v=1){window.Rumble&&Rumble.sfx(k);if(!A||!this.on.s||A.state!=='running')return;const t=A.currentTime,g=A.createGain();g.connect(sfx);
   const sw=(ty,a,b,d,vol)=>{env(g,t,.004,d,vol*v);const o=osc(ty,a,t,d+.05,g);o.frequency.exponentialRampToValueAtTime(b,t+d)};
   const nz=(f,f2,d,vol,ty='bandpass',q=1)=>{const s=A.createBufferSource(),fl=A.createBiquadFilter(),h=A.createGain();s.buffer=noiseB;fl.type=ty;fl.Q.value=q;fl.frequency.setValueAtTime(f,t);fl.frequency.exponentialRampToValueAtTime(f2,t+d);s.connect(fl);fl.connect(h);h.connect(sfx);env(h,t,.003,d,vol*v);s.start(t,Math.random());s.stop(t+d+.05)};
   const seq=(ns,d,ty,vol)=>ns.forEach((m,i)=>{const h=A.createGain();h.connect(sfx);h.connect(rev);env(h,t+i*d,.004,d*2.6,vol*v);osc(ty,hz(m),t+i*d,d*3,h)});

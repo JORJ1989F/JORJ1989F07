@@ -125,7 +125,7 @@ const Input = {
     st.hush = !!(k.ShiftLeft || k.ShiftRight || this.pad.hush);
     this.pingLatch = false;
   },
-  rumble(ms, strong, weak) {
+  rumble(ms, strong, weak) {window.Rumble&&Rumble.phone(strong,ms);
     if (!Store.data.settings.vibration || !this.padObj) return;
     const a = this.padObj.vibrationActuator;
     try { if (a && a.playEffect) a.playEffect('dual-rumble', { startDelay: 0, duration: ms, strongMagnitude: strong, weakMagnitude: weak }).catch(() => {}); } catch (e) {}

@@ -23,7 +23,7 @@ export function readPad() {
   for (const p of ps) { if (!p || !p.connected) continue; for (const i in PB) { const d = p.buttons[i] && p.buttons[i].pressed, b = PB[i]; if (d && !pp[i]) { I.press(b); I.last = 'pad'; A.wake(); } else if (!d && pp[i]) I.lift(b); pp[i] = d; } const ax = p.axes[0] || 0, ay = p.axes[1] || 0; if (Math.hypot(ax, ay) > .25) { x = ax; y = ay; } const d = Math.abs(ax) > .6 || Math.abs(ay) > .6 ? (Math.abs(ax) > Math.abs(ay) ? (ax > 0 ? 'right' : 'left') : ay > 0 ? 'down' : 'up') : ''; if (d && d !== axd) { edge[d] = 1; when[d] = G.now; } axd = d; I.pad = p; }
   if (Math.hypot(I.sx, I.sy) > .15) { x = I.sx; y = I.sy; } const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } I.x = x; I.y = y;
 }
-export const rumble = (s = .5, ms = 120) => { try { I.last === 'pad' && I.pad && I.pad.vibrationActuator && I.pad.vibrationActuator.playEffect('dual-rumble', { duration: ms, strongMagnitude: s, weakMagnitude: s }); } catch (e) { } };
+export const rumble = (s = .5, ms = 120) => {window.Rumble&&Rumble.phone(s,ms); try { I.last === 'pad' && I.pad && I.pad.vibrationActuator && I.pad.vibrationActuator.playEffect('dual-rumble', { duration: ms, strongMagnitude: s, weakMagnitude: s }); } catch (e) { } };
 export const keyName = b => I.last === 'pad' ? { a: 'A', b: 'B', x: 'X', y: 'Y', m: 'Start', map: 'Back' }[b] || b : { a: 'Space', b: 'X', x: 'C', y: 'V', m: 'Esc', map: 'M' }[b] || b;
 /* ---- a small page helper */
 export const $ = (t, c, p, h) => { const e = document.createElement(t); if (c) (c[0] === '#' ? e.id = c.slice(1) : e.className = c); if (h !== undefined) e.innerHTML = h; if (p) p.append(e); return e; };

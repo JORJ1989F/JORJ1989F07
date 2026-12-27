@@ -32,7 +32,7 @@ export class Stage {
     this.wyaw = this.yaw; this.wpitch = this.pitch; this.shake = 0; this.t = 0; this.slow = 0; this.fast = 0; this.scale = 1;
     this.quality(localStorageGet('lp-q') || 'auto');
   }
-  guess() {
+  guess() { return 'low';
     const mob = /mobi|android|iphone|ipad/i.test(navigator.userAgent); if (mob) return 'low';
     let g = ''; try { const e = this.r.getContext().getExtension('WEBGL_debug_renderer_info'); g = e ? this.r.getContext().getParameter(e.UNMASKED_RENDERER_WEBGL) : ''; } catch (e) { }
     if (/swiftshader|llvmpipe|software/i.test(g)) return 'low';

@@ -85,6 +85,6 @@ export const Pad = {
   /** Every hit, slam and boom already shakes the camera, so vibration follows the shake. */
   rumble(now) {
     const m = G.mode === 'play' || G.mode === 'cut' || G.mode === 'win' ? G.shake : 0; this.buzz = Math.max(this.buzz, Save.o.vibhurt ? 0 : m, G.buzz ?? 0); G.buzz = 0; if (now < this.buzzT) return; const v = this.buzz; this.buzz = 0; this.buzzT = now + 90;
-    if (v < .04 || !this.on || !Save.o.vib) return; const s = clamp(v * 1.3) * Save.o.vib; try { this.gp?.vibrationActuator?.playEffect?.('dual-rumble', { duration: 130, strongMagnitude: s, weakMagnitude: Math.min(1, s * .7 + .1 * Save.o.vib) })?.catch?.(() => {}); } catch { /* no motors */ }
+    window.Rumble && Rumble.last === 'touch' && Rumble.shake(v); if (v < .04 || !this.on || !Save.o.vib) return; const s = clamp(v * 1.3) * Save.o.vib; try { this.gp?.vibrationActuator?.playEffect?.('dual-rumble', { duration: 130, strongMagnitude: s, weakMagnitude: Math.min(1, s * .7 + .1 * Save.o.vib) })?.catch?.(() => {}); } catch { /* no motors */ }
   },
 };

@@ -166,7 +166,7 @@ function setQuality(n) { // 0 high, 1 medium, 2 low
   if (claySimple.v !== flat) { claySimple.v = flat; const seen = new Set([worldMat]); for (const s of [FS, BV.scene]) s.traverse(o => o.material && o.material.isMeshStandardMaterial && seen.add(o.material)); for (const m of seen) m.needsUpdate = true; }
 }
 function wantQuality() { setQuality(S.opts.q ? S.opts.q - 1 : autoQ); }
-let autoQ = matchMedia('(pointer: coarse)').matches ? 1 : 0;
+let autoQ = 2; // starts light
 function watchSpeed(ms) { // called once per real frame; steps the picture down if it cannot keep up
   if (fpsSkip > 0) { fpsSkip -= ms / 1000; return; } if (ms > 250) { fpsAcc = fpsN = 0; return; } fpsAcc += ms; if (++fpsN < 80) return; const avg = fpsAcc / fpsN; fpsAcc = fpsN = 0; if (S.opts.fps) $('fps').textContent = Math.round(1000 / avg) + ' fps, ' + QUAL[qNow][0].toLowerCase(); if (!S.opts.q && avg > 25 && autoQ < 2) { autoQ++; fpsSkip = 2; wantQuality(); }
 }

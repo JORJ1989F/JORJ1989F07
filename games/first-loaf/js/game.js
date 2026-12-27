@@ -13,7 +13,7 @@ import { Audio } from './audio.js';
 
 const $ = i => document.getElementById(i), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)), UP = V(0, 1, 0);
 const touch = matchMedia('(pointer: coarse)').matches;
-const save = Object.assign({ coins: 0, best: {}, kit: {}, q: touch ? 'medium' : 'high', vol: .8, mus: .5, assist: true, rider: 'juno' }, (() => { try { return JSON.parse(localStorage.getItem('first-loaf') || '{}'); } catch { return {}; } })());
+const save = Object.assign({ coins: 0, best: {}, kit: {}, q: 'low', vol: .8, mus: .5, assist: true, rider: 'juno' }, (() => { try { return JSON.parse(localStorage.getItem('first-loaf') || '{}'); } catch { return {}; } })());
 const LIB = parent !== self && new URLSearchParams(location.search).has('library');
 const store = () => { try { localStorage.setItem('first-loaf', JSON.stringify(save)); } catch { } };
 

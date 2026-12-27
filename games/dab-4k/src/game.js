@@ -13,7 +13,7 @@ const q = new URLSearchParams(location.search), HEADLESS = q.has('headless');
 
 // ================= resolution =================
 // RS = device pixels per game unit. 3 = 3840x2160, 2 = 2560x1440, 1.5 = 1920x1080, 1 = 1280x720.
-const RES = [1, 1.5, 2, 3], RESN = ['auto', '720p', '1080p', '1440p', '4K']; let RS = 0, autoCap = 3;
+const RES = [1, 1.5, 2, 3], RESN = ['auto', '720p', '1080p', '1440p', '4K']; let RS = 0, autoCap = 1;
 function wantRS() { if (SET.q) return RES[SET.q - 1]; const need = Math.min(innerWidth / VW, innerHeight / VH) * (devicePixelRatio || 1); return Math.min(autoCap, RES.find(r => r >= need - .06) || 3); }
 const resLabel = () => (SET.q ? RESN[SET.q] : 'auto') + ` (${VW * RS} \u00D7 ${VH * RS})`;
 function setRes(r) {
@@ -687,7 +687,7 @@ function drawHUD(L) {
   if (Aud.muted) ptext('sound off', VW - 24, VH - 20, 24, 'right');
 }
 const PAUSE = () => ['Resume', 'Restart level', 'Back to the map', 'Sound: ' + (Aud.muted ? 'off' : 'on'), 'Resolution: ' + resLabel(), 'Screen shake: ' + (SET.shake ? 'on' : 'off'), 'Effects: ' + ['low', 'medium', 'high'][SET.fx], 'Assist mode: ' + (SET.assist ? 'on (5 hearts, slower hazards)' : 'off'), 'Remap keys'];
-function nextRes() { SET.q = ((SET.q || 0) + 1) % 5; autoCap = 3; saveSet(); setRes(wantRS()); fit(); }
+function nextRes() { SET.q = ((SET.q || 0) + 1) % 5; autoCap = 1; saveSet(); setRes(wantRS()); fit(); }
 function prevSeen(L) { return L.hadPrev; }
 function countSwatch(def) { let n = 0; for (const r of def.rows) for (const c of r) if (c === '*') n++; return n; }
 

@@ -57,7 +57,7 @@ const Pad = {
     const dir = Math.abs(this.x) > .55 || Math.abs(this.y) > .55 ? (Math.abs(this.x) > Math.abs(this.y) ? (this.x > 0 ? 'right' : 'left') : (this.y > 0 ? 'down' : 'up')) : '';
     this.rep -= dt; if (dir && menu && (dir !== this.dir || this.rep <= 0)) { this.rep = dir !== this.dir ? .38 : .14; press(dir); } this.dir = dir;
   },
-  rumble(s, ms) { try { const v = this.on && !calm && S.opts.rumble && this.gp && this.gp.vibrationActuator; if (v && v.playEffect) v.playEffect('dual-rumble', { duration: ms, strongMagnitude: s, weakMagnitude: s * .6 }).catch(() => { }); } catch (e) { } }
+  rumble(s, ms) {window.Rumble&&Rumble.phone(s,ms); try { const v = this.on && !calm && S.opts.rumble && this.gp && this.gp.vibrationActuator; if (v && v.playEffect) v.playEffect('dual-rumble', { duration: ms, strongMagnitude: s, weakMagnitude: s * .6 }).catch(() => { }); } catch (e) { } }
 };
 for (const n of ['keydown', 'pointerdown']) addEventListener(n, () => { Pad.use(false); if (Snd.ctx) Snd.init(); }, true);
 

@@ -47,7 +47,7 @@ const VOICES=[
  {name:'Drum',f(s,m,t,v,o){const f=hz(m-24);s.osc('sine',f*2.6,t,.001,.34,.75*v,o,{slide:.36,st:.09});s.hiss(t,.05,.2*v,900,o)}},
  {name:'Shaker',f(s,m,t,v,o){s.hiss(t,.085,.4*v,2000+(m-48)*170,o,{q:.8,a:.008})}}];
 const play=(i,m,t=0,v=1,to)=>{const c=snd.on();if(!c)return;VOICES[i].f(snd,m,Math.max(t||0,c.currentTime),v,to||snd.fx)};
-const sfx=(n,a=0)=>{const c=snd.on();if(!c||!settings.sfx)return;const t=c.currentTime,o=snd.fx;({
+const sfx=(n,a=0)=>{window.Rumble&&Rumble.sfx(n);const c=snd.on();if(!c||!settings.sfx)return;const t=c.currentTime,o=snd.fx;({
  tap(){snd.osc('sine',760,t,.002,.07,.12,o,{slide:.7});snd.hiss(t,.02,.08,3200,o)},
  tick(){snd.hiss(t,.022,.14,4200,o,{q:4})},
  pop(){snd.osc('sine',300+a*60,t,.002,.13,.28,o,{slide:2.4})},
