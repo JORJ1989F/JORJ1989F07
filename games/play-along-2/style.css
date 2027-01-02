@@ -52,6 +52,8 @@ dialog{background:var(--pan);color:var(--tx);border:1px solid var(--ln);border-r
 #stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;display:grid;place-items:center}#stage:fullscreen #cv{width:min(100vw,177.78vh);height:auto;aspect-ratio:16/9}
 @media(max-width:1080px){body{display:block}main{display:block;height:auto}#mid{container-type:inline-size;padding:10px;position:sticky;top:0;background:var(--bg);z-index:3}#stage{width:100%}#bar{flex-wrap:wrap}#seek{order:9;flex-basis:100%}#songs,#side{border:0;border-top:1px solid var(--ln)}#list{max-height:40vh}main{display:flex;flex-direction:column}#mid{order:-1}#pane{overflow:visible}.vol{display:none}#tm{flex:1}header{flex-wrap:wrap;gap:10px}}
 @media(max-width:560px){#dEx .row select{flex:1 1 45%}}
+/* on a phone the song list always has room: the kinds are one row that slides sideways, and a short screen scrolls the whole box */
+@media(pointer:coarse) and (max-width:700px),(pointer:coarse) and (max-height:560px){#dEx{height:92vh;height:92dvh;max-height:none;padding:12px 14px;overflow-y:auto}#libSets{flex:none;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}#libSets>*{flex:none;white-space:nowrap}#dEx .row{margin:8px 0;flex:none}#exList{flex:1 0 50vh;min-height:0;overflow-y:auto;overscroll-behavior:contain}#mid{position:static}#list{max-height:none}}
 
 .cols{display:grid;gap:8px}.col{display:flex;align-items:center;gap:12px;min-height:38px}.col span{flex:1}.col input{width:48px;height:34px;padding:2px;background:var(--hi);border:1px solid var(--ln);border-radius:4px;cursor:pointer}.col .x{min-height:34px;padding:0 12px}#tabs button{padding:12px 0 9px;font-size:16.5px}
 
